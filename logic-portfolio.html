@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Logic — Gerardo Bejarano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+:root{
+  --navy:  #050d1a;
+  --navy2: #081020;
+  --navy3: #0c1a35;
+  --navy4: #0f2167;
+  --blue:  #2563eb;
+  --blue2: #3b82f6;
+  --blue3: #60a5fa;
+  --cyan:  #06b6d4;
+  --amber: #f59e0b;
+  --white: #eef2ff;
+  --muted: #8899bb;
+  --dim:   #374461;
+  --border:rgba(37,99,235,0.16);
+  --glass: rgba(8,16,32,0.65);
+  --sans:  'Plus Jakarta Sans', system-ui, sans-serif;
+  --mono:  'JetBrains Mono', monospace;
+}
+body{background:var(--navy);color:var(--white);font-family:var(--sans);overflow-x:hidden;line-height:1.6}
+
+/* dot grid */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(37,99,235,.06) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+/* bottom vignette on grid */
+body::after{
+  content:'';position:fixed;bottom:0;left:0;right:0;height:35vh;
+  pointer-events:none;z-index:0;
+  background:linear-gradient(to top,var(--navy),transparent);
+}
+
+.z{position:relative;z-index:1}
+a{text-decoration:none;color:inherit}
+
+/* ══ NAV ══ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 2.5rem;
+  transition:background .3s,border-color .3s;
+  border-bottom:1px solid transparent;
+}
+nav.on{background:rgba(5,13,26,.9);backdrop-filter:blur(16px);border-color:var(--border)}
+.logo{display:flex;align-items:center;gap:.75rem;font-family:var(--mono);font-size:.9rem;font-weight:500;letter-spacing:.04em}
+.lmark{
+  width:33px;height:33px;border-radius:7px;background:var(--navy4);
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(37,99,235,.45);position:relative;
+}
+.lmark::after{content:'';position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.nl{display:flex;gap:2.2rem}
+.nl a{font-size:.82rem;color:var(--muted);font-weight:500;transition:color .2s;letter-spacing:.02em}
+.nl a:hover{color:var(--white)}
+.ncta{
+  font-size:.82rem;font-weight:700;padding:.5rem 1.25rem;
+  border-radius:6px;background:var(--blue);
+  border:1px solid rgba(255,255,255,.1);
+  transition:background .2s,transform .15s;
+  letter-spacing:.02em;
+}
+.ncta:hover{background:var(--blue2);transform:translateY(-1px)}
+
+/* ══ HERO ══ */
+.hero{
+  min-height:100vh;max-width:1200px;margin:0 auto;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:8rem 2.5rem 4rem;position:relative;
+}
+.orb{
+  position:absolute;right:-5%;top:15%;width:550px;height:550px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(37,99,235,.13) 0%,rgba(6,182,212,.04) 50%,transparent 68%);
+  pointer-events:none;animation:orb 9s ease-in-out infinite;
+}
+.orb2{
+  position:absolute;left:-8%;bottom:10%;width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(6,182,212,.07) 0%,transparent 65%);
+  pointer-events:none;animation:orb 12s ease-in-out infinite reverse;
+}
+@keyframes orb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-28px) scale(1.04)}}
+
+.h-eye{
+  display:inline-flex;align-items:center;gap:.65rem;
+  font-family:var(--mono);font-size:.72rem;color:var(--cyan);
+  letter-spacing:.12em;text-transform:uppercase;margin-bottom:2.5rem;
+  opacity:0;animation:up .7s .1s ease forwards;
+}
+.eye-dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}55%{opacity:.25;transform:scale(.75)}}
+
+.h-title{
+  font-size:clamp(5rem,13vw,10.5rem);
+  font-weight:800;line-height:.9;
+  letter-spacing:-.05em;
+  margin-bottom:1.75rem;
+  opacity:0;animation:up .85s .25s ease forwards;
+}
+.h-title .accent{
+  background:linear-gradient(130deg,var(--blue2) 0%,var(--cyan) 55%,var(--white) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+.h-desc{
+  max-width:580px;font-size:1.05rem;color:var(--muted);
+  line-height:1.8;font-weight:400;margin-bottom:3rem;
+  opacity:0;animation:up .85s .4s ease forwards;
+}
+
+.h-act{
+  display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:5rem;
+  opacity:0;animation:up .85s .55s ease forwards;
+}
+.btn-p{
+  background:var(--blue);color:var(--white);padding:.82rem 1.9rem;
+  border-radius:7px;font-weight:700;font-size:.88rem;
+  display:inline-flex;align-items:center;gap:.5rem;
+  transition:all .2s;border:1px solid transparent;letter-spacing:.01em;
+}
+.btn-p:hover{background:transparent;border-color:var(--blue);color:var(--blue3)}
+.btn-g{
+  color:var(--muted);padding:.82rem 1.9rem;
+  border:1px solid var(--border);border-radius:7px;
+  font-size:.88rem;font-weight:500;letter-spacing:.01em;
+  display:inline-flex;align-items:center;gap:.5rem;transition:all .2s;
+}
+.btn-g:hover{color:var(--white);border-color:rgba(37,99,235,.4)}
+
+/* metrics row */
+.h-metrics{
+  display:flex;gap:4rem;flex-wrap:wrap;
+  opacity:0;animation:up .85s .7s ease forwards;
+  padding-top:3.5rem;
+  border-top:1px solid var(--border);
+}
+.met{display:flex;flex-direction:column;gap:.3rem}
+.met-val{font-family:var(--mono);font-size:1.9rem;font-weight:500;color:var(--white);letter-spacing:-.04em}
+.met-val span{color:var(--blue3)}
+.met-lbl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:500}
+
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══ SHARED SECTION ══ */
+.sec{padding:6rem 2.5rem;max-width:1200px;margin:0 auto}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border) 30%,var(--border) 70%,transparent);margin:0 2.5rem}
+.s-eye{font-family:var(--mono);font-size:.7rem;color:var(--blue3);letter-spacing:.14em;text-transform:uppercase;margin-bottom:.75rem;display:block}
+.s-title{font-size:clamp(1.9rem,3.5vw,3rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;margin-bottom:1.1rem}
+.s-body{color:var(--muted);font-size:1rem;max-width:540px;line-height:1.8}
+.s-head{display:flex;align-items:flex-end;justify-content:space-between;gap:3rem;margin-bottom:3.5rem;flex-wrap:wrap}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .75s ease,transform .75s ease}
+.rv.on{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.08s}.d2{transition-delay:.17s}.d3{transition-delay:.26s}.d4{transition-delay:.35s}
+
+/* ══ FEATURES GRID ══ */
+.feat-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;
+}
+@media(max-width:860px){.feat-grid{grid-template-columns:1fr}}
+.feat{
+  background:var(--navy2);padding:2rem 1.75rem;
+  transition:background .25s;
+}
+.feat:hover{background:var(--navy3)}
+.feat-icon{
+  width:40px;height:40px;border-radius:9px;
+  background:rgba(37,99,235,.12);border:1px solid rgba(37,99,235,.22);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;margin-bottom:1.1rem;
+}
+.feat h4{font-size:.9rem;font-weight:700;margin-bottom:.4rem;letter-spacing:-.01em}
+.feat p{color:var(--muted);font-size:.82rem;line-height:1.65;font-weight:400}
+
+/* ══ TERMINAL BLOCK ══ */
+.term-wrap{
+  display:grid;grid-template-columns:1fr 420px;gap:2rem;align-items:start;margin-top:3.5rem;
+}
+@media(max-width:900px){.term-wrap{grid-template-columns:1fr}}
+.term{
+  background:var(--navy2);border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;font-family:var(--mono);font-size:.77rem;
+  box-shadow:0 24px 60px rgba(0,0,0,.5);
+}
+.tbar{
+  display:flex;align-items:center;gap:.5rem;
+  padding:.75rem 1.1rem;background:var(--navy3);border-bottom:1px solid var(--border);
+}
+.td{width:10px;height:10px;border-radius:50%}
+.tdr{background:#ff5f57}.tdy{background:#febc2e}.tdg{background:#28c840}
+.ttl{font-size:.68rem;color:var(--muted);margin-left:.4rem}
+.tbody{padding:1.35rem;line-height:0}
+.tl{display:block;line-height:1.55;margin:.18rem 0}
+.tc0{color:var(--dim)}.tc1{color:#60a5fa}.tc2{color:#4ade80}
+.tc3{color:var(--amber)}.tc4{color:var(--white)}.tc5{color:#67e8f9}
+.cur{display:inline-block;width:7px;height:13px;background:var(--blue3);vertical-align:middle;animation:blink .9s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.stat-col{display:flex;flex-direction:column;gap:1rem}
+.stat-card{
+  background:var(--navy2);border:1px solid var(--border);
+  border-radius:12px;padding:1.5rem 1.75rem;
+  transition:border-color .25s;
+}
+.stat-card:hover{border-color:rgba(37,99,235,.35)}
+.sc-val{font-family:var(--mono);font-size:2.4rem;font-weight:400;
+  color:var(--white);letter-spacing:-.05em;line-height:1}
+.sc-val em{color:var(--blue3);font-style:normal}
+.sc-lbl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:.35rem;font-weight:500}
+.sc-sub{font-family:var(--mono);font-size:.66rem;color:var(--dim);margin-top:.2rem}
+
+/* ══ ENGINE CARDS ══ */
+.eng-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+@media(max-width:900px){.eng-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.eng-grid{grid-template-columns:1fr}}
+.eng{
+  background:var(--navy2);border:1px solid var(--border);
+  border-radius:14px;padding:2rem 1.5rem;
+  position:relative;overflow:hidden;transition:all .3s;
+}
+.eng:hover{border-color:rgba(6,182,212,.3);transform:translateY(-3px);box-shadow:0 16px 40px rgba(6,182,212,.07)}
+.eng::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--blue),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.eng:hover::before{opacity:1}
+.eng-num{
+  font-family:var(--mono);font-size:3rem;font-weight:300;
+  color:rgba(37,99,235,.18);line-height:1;margin-bottom:1.5rem;
+  letter-spacing:-.04em;transition:color .3s;
+}
+.eng:hover .eng-num{color:rgba(37,99,235,.38)}
+.eng-name{font-size:1.1rem;font-weight:800;letter-spacing:-.03em;margin-bottom:.25rem}
+.eng-tag{font-family:var(--mono);font-size:.65rem;color:var(--cyan);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.8rem}
+.eng-desc{color:var(--muted);font-size:.8rem;line-height:1.65}
+
+/* ══ ARCH FLOW ══ */
+.arch{
+  display:flex;background:var(--navy2);border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;margin-top:1.25rem;
+}
+@media(max-width:800px){.arch{flex-direction:column}}
+.an{
+  flex:1;padding:1.75rem 1.25rem;border-right:1px solid var(--border);
+  position:relative;transition:background .2s;
+}
+.an:last-child{border-right:none}
+.an:hover{background:rgba(37,99,235,.04)}
+.an-ic{font-size:1.3rem;margin-bottom:.6rem}
+.an-nm{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.6rem}
+.ai{font-family:var(--mono);font-size:.64rem;color:var(--muted);padding:.2rem 0;border-bottom:1px solid var(--border)}
+.ai:last-child{border:none}
+.arr{position:absolute;right:-12px;top:50%;transform:translateY(-50%);width:23px;height:23px;border-radius:50%;background:var(--navy2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.65rem;color:var(--blue3);z-index:2}
+@media(max-width:800px){.an{border-right:none;border-bottom:1px solid var(--border)}.an:last-child{border:none}.arr{display:none}}
+
+/* ══ TECH ══ */
+.tech-band{
+  background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 50%,var(--navy) 100%);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:6rem 2.5rem;
+}
+.tech-inner{max-width:1200px;margin:0 auto}
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:.85rem;margin-top:3rem}
+.tc{
+  background:var(--navy3);border:1px solid var(--border);
+  border-radius:11px;padding:1.2rem 1rem;
+  display:flex;flex-direction:column;align-items:center;gap:.6rem;text-align:center;
+  transition:all .25s;cursor:default;
+}
+.tc:hover{border-color:rgba(37,99,235,.4);transform:translateY(-3px);box-shadow:0 10px 30px rgba(37,99,235,.1)}
+.tc-icon{width:42px;height:42px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.tc-name{font-size:.82rem;font-weight:700;letter-spacing:-.01em}
+.tc-role{font-size:.7rem;color:var(--muted)}
+.tc-tag{font-family:var(--mono);font-size:.6rem;padding:.15rem .5rem;border-radius:4px;background:rgba(37,99,235,.1);color:var(--blue3);letter-spacing:.06em}
+
+/* ══ APIS ══ */
+.api-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem;margin-top:3rem}
+.api{
+  background:var(--navy2);border:1px solid var(--border);
+  border-radius:14px;padding:1.85rem;transition:all .3s;position:relative;overflow:hidden;
+}
+.api::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--blue),transparent);opacity:0;transition:opacity .3s}
+.api:hover{border-color:rgba(37,99,235,.35);transform:translateY(-3px)}
+.api:hover::after{opacity:1}
+.api-top{display:flex;align-items:center;gap:.9rem;margin-bottom:1.1rem}
+.api-ic{width:44px;height:44px;border-radius:11px;background:rgba(37,99,235,.1);border:1px solid rgba(37,99,235,.2);display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.api-nm{font-size:.9rem;font-weight:700;margin-bottom:.12rem;letter-spacing:-.01em}
+.api-src{font-family:var(--mono);font-size:.62rem;color:var(--dim)}
+.api-desc{color:var(--muted);font-size:.82rem;line-height:1.7}
+.api-pill{display:inline-block;margin-top:1rem;font-family:var(--mono);font-size:.62rem;padding:.28rem .75rem;border-radius:20px;border:1px solid rgba(37,99,235,.25);color:var(--blue3);letter-spacing:.06em}
+
+/* ══ SECURITY ══ */
+.sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.9rem;margin-top:3rem}
+.secc{
+  background:var(--navy2);border:1px solid var(--border);
+  border-radius:11px;padding:1.35rem;
+  display:flex;align-items:flex-start;gap:.85rem;transition:border-color .25s;
+}
+.secc:hover{border-color:rgba(37,99,235,.3)}
+.secc-ic{font-size:1.15rem;flex-shrink:0;margin-top:.1rem}
+.secc h4{font-size:.83rem;font-weight:700;margin-bottom:.25rem;letter-spacing:-.01em}
+.secc p{font-size:.76rem;color:var(--muted);line-height:1.6}
+
+/* ══ ABOUT ══ */
+.about-card{
+  background:var(--navy2);border:1px solid var(--border);
+  border-radius:16px;padding:3rem;margin-top:3rem;
+  display:grid;grid-template-columns:auto 1fr;gap:3.5rem;align-items:start;
+}
+@media(max-width:700px){.about-card{grid-template-columns:1fr;gap:2rem}}
+.av{
+  width:96px;height:96px;border-radius:18px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--navy4),var(--blue));
+  border:1px solid rgba(37,99,235,.4);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;font-weight:800;letter-spacing:-.04em;color:var(--white);
+  font-family:var(--sans);
+}
+.a-name{font-size:1.8rem;font-weight:800;letter-spacing:-.04em;margin-bottom:.3rem}
+.a-role{font-family:var(--mono);font-size:.72rem;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.1rem;line-height:1.5}
+.a-bio{color:var(--muted);font-size:.92rem;line-height:1.85;max-width:600px;margin-bottom:2rem}
+.a-bio strong{color:var(--white);font-weight:600}
+.a-links{display:flex;gap:.75rem;flex-wrap:wrap}
+.al{
+  display:flex;align-items:center;gap:.5rem;
+  padding:.5rem 1.1rem;border-radius:7px;border:1px solid var(--border);
+  color:var(--muted);font-size:.82rem;font-weight:500;transition:all .2s;
+}
+.al:hover{color:var(--white);border-color:rgba(37,99,235,.45)}
+.sk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.85rem;margin-top:2.5rem}
+.sk{background:var(--navy3);border:1px solid var(--border);border-radius:11px;padding:1.2rem;transition:all .25s}
+.sk:hover{border-color:rgba(37,99,235,.3);transform:translateY(-2px)}
+.sk-ic{font-size:1.1rem;margin-bottom:.55rem}
+.sk-nm{font-size:.83rem;font-weight:700;margin-bottom:.25rem;letter-spacing:-.01em}
+.sk-tx{font-size:.76rem;color:var(--muted);line-height:1.6}
+
+/* footer */
+footer{
+  border-top:1px solid var(--border);padding:2.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;max-width:1200px;margin:0 auto;
+}
+.fl{font-family:var(--mono);font-size:.72rem;color:var(--dim)}
+.fl strong{color:var(--muted)}
+.fr{display:flex;gap:2rem}
+.fr a{font-size:.78rem;color:var(--dim);transition:color .2s}
+.fr a:hover{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="logo z">
+    <div class="lmark">L</div>
+    Logic
+  </div>
+  <div style="display:flex;align-items:center;gap:2.5rem" class="z">
+    <div class="nl">
+      <a href="#engine">Motor</a>
+      <a href="#stack">Stack</a>
+      <a href="#apis">APIs</a>
+      <a href="#about">Proyecto</a>
+    </div>
+    <a href="https://www.linkedin.com/in/gerardo-bejarano-005156256/" target="_blank" rel="noopener" class="ncta">LinkedIn →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero z">
+  <div class="orb"></div>
+  <div class="orb2"></div>
+
+  <div class="h-eye">
+    <div class="eye-dot"></div>
+    En producción · 2026
+  </div>
+
+  <h1 class="h-title"><span class="accent">Logic</span><br/><span style="font-size:clamp(1.1rem,2.5vw,1.8rem);font-weight:500;color:var(--muted);letter-spacing:-.01em;font-family:var(--mono)">por Gerardo B.</span></h1>
+
+  <p class="h-desc">
+    Plataforma interna de gestión de cartera crediticia que proyecta saldos día a día,
+    clasifica riesgo IFRS9, automatiza cobranza y centraliza reportes financieros
+    exportables — construida para resolver necesidades reales de operación.
+  </p>
+
+  <div class="h-act">
+    <a href="#engine" class="btn-p">Ver arquitectura ↓</a>
+    <a href="#stack" class="btn-g">Stack técnico →</a>
+  </div>
+
+  <div class="h-metrics">
+    <div class="met">
+      <div class="met-val"><span id="c1">0</span></div>
+      <div class="met-lbl">Tests automatizados</div>
+    </div>
+    <div class="met">
+      <div class="met-val"><span id="c2">0</span></div>
+      <div class="met-lbl">Módulos del motor</div>
+    </div>
+    <div class="met">
+      <div class="met-val"><span id="c3">0</span><span>+</span></div>
+      <div class="met-lbl">APIs integradas</div>
+    </div>
+    <div class="met">
+      <div class="met-val">V<span id="c4">0</span></div>
+      <div class="met-lbl">Versión en producción</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHAT IS LOGIC -->
+<div class="sec z">
+  <div class="s-head">
+    <div class="rv">
+      <span class="s-eye">Sistema</span>
+      <h2 class="s-title">¿Qué resuelve<br/>Logic?</h2>
+    </div>
+    <p class="s-body rv d1">
+      Una sola plataforma que reemplaza hojas de cálculo manuales, proyecciones estimadas
+      y reportes estáticos por cálculo financiero exacto, automatizado y auditable.
+    </p>
+  </div>
+
+  <div class="feat-grid rv">
+    <div class="feat">
+      <div class="feat-icon">📊</div>
+      <h4>Proyección de saldos</h4>
+      <p>Motor M4 que simula día a día el comportamiento de cualquier crédito hasta cualquier fecha futura, bajo escenario de no pago. Snapshots históricos consultables.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">⚖️</div>
+      <h4>Clasificación IFRS9 automática</h4>
+      <p>Etapas E1 / E2 / E3 calculadas automáticamente según días de atraso, tipo de crédito y esquema de cobro. Separación VE / VNE en Etapa 3.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">📋</div>
+      <h4>Reportes exportables</h4>
+      <p>Cuadro de Saldos, Cobranza y Moonflow en XLSX (con fórmulas SUM) y PDF. Consolidado MXN con tipo de cambio Banxico en tiempo real.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">🔔</div>
+      <h4>Notificaciones automáticas</h4>
+      <p>Alertas a tesorería por vencimientos de fondeadores y detección temprana de clientes en cartera vencida, vía Gmail API.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">📱</div>
+      <h4>PWA instalable</h4>
+      <p>Funciona como app nativa en iOS y Android sin pasar por tiendas. Tab bar móvil, scroll horizontal en tablas.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">🤖</div>
+      <h4>LogicBot — IA integrada</h4>
+      <p>Asistente que consulta proyecciones, cuadros de vencimiento y saldos en lenguaje natural mediante tool calls sobre la API de Anthropic.</p>
+    </div>
+  </div>
+
+  <!-- terminal + stats -->
+  <div class="term-wrap" style="margin-top:3.5rem">
+    <div class="term rv">
+      <div class="tbar">
+        <div class="td tdr"></div><div class="td tdy"></div><div class="td tdg"></div>
+        <span class="ttl">logic — motor M4 · proyección diaria</span>
+      </div>
+      <div class="tbody">
+        <span class="tl tc0">// proyectarDisposicion( folio: 13015 )</span>
+        <span class="tl tc1">import <span class="tc4">{ proyectarDisposicion }</span> from <span class="tc3">'@engine/proyeccion'</span></span>
+        <span class="tl">&nbsp;</span>
+        <span class="tl tc0">// Ejecutando 7 pasos diarios × 156 días</span>
+        <span class="tl tc2">✓ <span class="tc4">M1</span> <span class="tc0">fechas Fc / Fp / Fi · DHA</span></span>
+        <span class="tl tc2">✓ <span class="tc4">M2</span> <span class="tc0">interés ordinario + moratorio</span></span>
+        <span class="tl tc2">✓ <span class="tc4">M3</span> <span class="tc0">IFRS9 → E1 · diasAtraso: 0</span></span>
+        <span class="tl tc2">✓ <span class="tc4">M4</span> <span class="tc0">snapshot guardado en PostgreSQL</span></span>
+        <span class="tl">&nbsp;</span>
+        <span class="tl"><span class="tc3">resultado</span><span class="tc0"> = </span><span class="tc5">{</span></span>
+        <span class="tl tc0">&nbsp; capitalVigente:  <span class="tc4">$4,200,000.00</span></span>
+        <span class="tl tc0">&nbsp; refExigible:     <span class="tc4">$187,456.23</span></span>
+        <span class="tl tc0">&nbsp; etapaIFRS9:      <span class="tc2">"E1"</span></span>
+        <span class="tl tc0">&nbsp; diasAtraso:      <span class="tc4">0</span></span>
+        <span class="tl tc5">}</span>
+        <span class="tl">&nbsp;</span>
+        <span class="tl tc0">// 563 tests · <span class="tc2">all passed</span></span>
+        <span class="tl tc1">$ npx vitest run<span class="cur"></span></span>
+      </div>
+    </div>
+    <div class="stat-col rv d2">
+      <div class="stat-card">
+        <div class="sc-val">563</div>
+        <div class="sc-lbl">Tests automatizados</div>
+        <div class="sc-sub">Vitest · 100% passing</div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-val">V<em>7</em></div>
+        <div class="sc-lbl">Versión en producción</div>
+        <div class="sc-sub">Railway · Deploy continuo</div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-val"><em>4</em></div>
+        <div class="sc-lbl">Módulos del motor</div>
+        <div class="sc-sub">M1 · M2 · M3 · M4</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ENGINE -->
+<div class="divider"></div>
+<div class="sec z" id="engine">
+  <div class="s-head">
+    <div class="rv">
+      <span class="s-eye">Motor financiero</span>
+      <h2 class="s-title">Cuatro módulos,<br/>una fuente de verdad</h2>
+    </div>
+    <p class="s-body rv d1">
+      Diseño modular estricto. Ningún módulo duplica lógica de otro. Si cambia M2, el cambio
+      se propaga a cobranza, cuadro de saldos, Moonflow y LogicBot de forma automática.
+    </p>
+  </div>
+
+  <div class="eng-grid">
+    <div class="eng rv">
+      <div class="eng-num">M1</div>
+      <div class="eng-name">Periodo</div>
+      <div class="eng-tag">Calendario operativo</div>
+      <div class="eng-desc">Calcula Fc, Fp y Fi para cada vencimiento. Aplica reglas DHA / DHS, calendario bancario mexicano y sub-periodos mensuales para cobro periódico.</div>
+    </div>
+    <div class="eng rv d1">
+      <div class="eng-num">M2</div>
+      <div class="eng-name">Interés</div>
+      <div class="eng-tag">Cálculo puro sin efectos</div>
+      <div class="eng-desc">Interés ordinario, moratorio y refinanciado. Precisión arbitraria con decimal.js — sin aritmética de punto flotante nativo.</div>
+    </div>
+    <div class="eng rv d2">
+      <div class="eng-num">M3</div>
+      <div class="eng-name">Etapas</div>
+      <div class="eng-tag">Clasificación IFRS9</div>
+      <div class="eng-desc">Reclasifica saldos al cruzar umbrales de atraso. Separa VE / VNE. Regla E2 especial para capitalización con amortizaciones ≤ 45 días.</div>
+    </div>
+    <div class="eng rv d3">
+      <div class="eng-num">M4</div>
+      <div class="eng-name">Proyección</div>
+      <div class="eng-tag">Loop día a día · 7 pasos</div>
+      <div class="eng-desc">Orquesta M1–M3. Guarda snapshots en PostgreSQL (BYTEA + gzip). Fuente de verdad para todos los reportes, cuadros y herramientas.</div>
+    </div>
+  </div>
+
+  <div class="arch rv" style="margin-top:1.25rem">
+    <div class="an"><div class="arr">→</div><div class="an-ic">☁️</div><div class="an-nm">Fuente</div><div class="ai">Capvital ERP</div><div class="ai">Google Sheets API</div><div class="ai">Sync 2× al día</div></div>
+    <div class="an"><div class="arr">→</div><div class="an-ic">⚙️</div><div class="an-nm">Motor</div><div class="ai">M1 — Periodo</div><div class="ai">M2 — Interés</div><div class="ai">M3 — IFRS9</div><div class="ai">M4 — Proyección</div></div>
+    <div class="an"><div class="arr">→</div><div class="an-ic">🗄️</div><div class="an-nm">Persistencia</div><div class="ai">PostgreSQL</div><div class="ai">BYTEA + gzip</div><div class="ai">Auth + Auditoría</div></div>
+    <div class="an"><div class="arr">→</div><div class="an-ic">🖥️</div><div class="an-nm">Backend</div><div class="ai">NestJS + Prisma</div><div class="ai">JWT HS256</div><div class="ai">Roles + Guards</div></div>
+    <div class="an"><div class="an-ic">🎨</div><div class="an-nm">Frontend</div><div class="ai">Next.js 14 App Router</div><div class="ai">TypeScript estricto</div><div class="ai">PWA · Mobile</div></div>
+  </div>
+</div>
+
+<!-- TECH -->
+<div class="tech-band z" id="stack">
+  <div class="tech-inner">
+    <div class="s-head">
+      <div class="rv">
+        <span class="s-eye">Stack tecnológico</span>
+        <h2 class="s-title">Cada herramienta,<br/>elegida con criterio</h2>
+      </div>
+      <p class="s-body rv d1">Sin over-engineering ni dependencias innecesarias. Precisión financiera, despliegue sin servidores dedicados y seguridad por diseño.</p>
+    </div>
+    <div class="tech-grid">
+      <div class="tc rv"><div class="tc-icon" style="background:rgba(0,0,0,.3)">▲</div><div class="tc-name">Next.js 14</div><div class="tc-role">App Router, SSR, API Routes</div><div class="tc-tag">Frontend</div></div>
+      <div class="tc rv d1"><div class="tc-icon" style="background:rgba(0,119,182,.15)">🔷</div><div class="tc-name">TypeScript</div><div class="tc-role">Tipado estricto, motor</div><div class="tc-tag">Lenguaje</div></div>
+      <div class="tc rv d2"><div class="tc-icon" style="background:rgba(224,25,25,.12)">🐱</div><div class="tc-name">NestJS</div><div class="tc-role">Backend modular, DI, Guards</div><div class="tc-tag">Backend</div></div>
+      <div class="tc rv d3"><div class="tc-icon" style="background:rgba(45,195,150,.1)">🔺</div><div class="tc-name">Prisma ORM</div><div class="tc-role">Schema declarativo, type-safe</div><div class="tc-tag">Database</div></div>
+      <div class="tc rv"><div class="tc-icon" style="background:rgba(50,103,220,.12)">🐘</div><div class="tc-name">PostgreSQL</div><div class="tc-role">JSONB, BYTEA+gzip snapshots</div><div class="tc-tag">Database</div></div>
+      <div class="tc rv d1"><div class="tc-icon" style="background:rgba(255,200,0,.08)">⚡</div><div class="tc-name">Vitest</div><div class="tc-role">563 tests · Motor financiero</div><div class="tc-tag">Testing</div></div>
+      <div class="tc rv d2"><div class="tc-icon" style="background:rgba(6,182,212,.1)">💧</div><div class="tc-name">decimal.js</div><div class="tc-role">Precisión arbitraria, sin float</div><div class="tc-tag">Aritmética</div></div>
+      <div class="tc rv d3"><div class="tc-icon" style="background:rgba(37,99,235,.1)">🚂</div><div class="tc-name">Railway</div><div class="tc-role">Deploy + PostgreSQL addon</div><div class="tc-tag">Infra</div></div>
+      <div class="tc rv"><div class="tc-icon" style="background:rgba(255,100,0,.08)">📊</div><div class="tc-name">ExcelJS</div><div class="tc-role">XLSX con fórmulas SUM</div><div class="tc-tag">Exports</div></div>
+      <div class="tc rv d1"><div class="tc-icon" style="background:rgba(220,38,38,.08)">📄</div><div class="tc-name">pdf-lib</div><div class="tc-role">PDF en servidor, Railway-safe</div><div class="tc-tag">Exports</div></div>
+      <div class="tc rv d2"><div class="tc-icon" style="background:rgba(255,255,255,.05)">📦</div><div class="tc-name">PWA</div><div class="tc-role">manifest.json + service worker</div><div class="tc-tag">Mobile</div></div>
+      <div class="tc rv d3"><div class="tc-icon" style="background:rgba(22,163,74,.08)">🎭</div><div class="tc-name">Playwright</div><div class="tc-role">Sync agent Capvital → Sheets</div><div class="tc-tag">Automatización</div></div>
+      <div class="tc rv"><div class="tc-icon" style="background:rgba(220,88,42,.08)">📈</div><div class="tc-name">Recharts</div><div class="tc-role">Gráficas IFRS9, proyección</div><div class="tc-tag">Charts</div></div>
+      <div class="tc rv d1"><div class="tc-icon" style="background:rgba(37,99,235,.1)">🔐</div><div class="tc-name">JWT HS256</div><div class="tc-role">Auth stateless, 8h expiración</div><div class="tc-tag">Seguridad</div></div>
+      <div class="tc rv d2"><div class="tc-icon" style="background:rgba(255,180,0,.06)">🤖</div><div class="tc-name">Anthropic API</div><div class="tc-role">LogicBot — IA con tool calls</div><div class="tc-tag">AI</div></div>
+      <div class="tc rv d3"><div class="tc-icon" style="background:rgba(66,133,244,.1)">📧</div><div class="tc-name">Gmail API</div><div class="tc-role">Notificaciones + monitoreo</div><div class="tc-tag">Integración</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- APIS -->
+<div class="sec z" id="apis">
+  <div class="s-head">
+    <div class="rv">
+      <span class="s-eye">Integraciones</span>
+      <h2 class="s-title">APIs e integraciones<br/>de terceros</h2>
+    </div>
+    <p class="s-body rv d1">Cada integración tiene su capa de abstracción, manejo de errores y estrategia de fallback. El motor no está acoplado a ninguna fuente externa.</p>
+  </div>
+  <div class="api-grid">
+    <div class="api rv">
+      <div class="api-top"><div class="api-ic">📊</div><div><div class="api-nm">Google Sheets API</div><div class="api-src">Google Cloud · OAuth2 · spreadsheets.readonly</div></div></div>
+      <p class="api-desc">Fuente primaria de datos de cartera. Logic sincroniza Cartera Activa, Amortizaciones y CXC dos veces al día. El sync agent normaliza los datos antes de ingresarlos al motor de cálculo.</p>
+      <div class="api-pill">sheets.googleapis.com v4</div>
+    </div>
+    <div class="api rv d1">
+      <div class="api-top"><div class="api-ic">🏦</div><div><div class="api-nm">Banxico — Tipo de Cambio</div><div class="api-src">Banco de México · REST · Dato oficial diario</div></div></div>
+      <p class="api-desc">Consulta el tipo de cambio FIX para convertir saldos USD a MXN en el Cuadro de Saldos consolidado. Se ejecuta en tiempo de generación de reporte, no en caché estático.</p>
+      <div class="api-pill">SIE — ie-tipo-cambio</div>
+    </div>
+    <div class="api rv d2">
+      <div class="api-top"><div class="api-ic">📧</div><div><div class="api-nm">Gmail API</div><div class="api-src">Google · OAuth2 · IMAP + SMTP</div></div></div>
+      <p class="api-desc">Dos casos de uso críticos: (1) notificaciones automáticas a tesorería sobre próximos vencimientos con fondeadores, y (2) detección temprana de clientes en cartera vencida mediante monitoreo automatizado de alertas por correo.</p>
+      <div class="api-pill">gmail.googleapis.com</div>
+    </div>
+    <div class="api rv">
+      <div class="api-top"><div class="api-ic">🤖</div><div><div class="api-nm">Anthropic API</div><div class="api-src">Claude · Tool Use · Messages API</div></div></div>
+      <p class="api-desc">Alimenta LogicBot: asistente IA que consulta proyecciones, cuadros de vencimiento y saldos en lenguaje natural. Usa tool calls para acceder a datos reales de cartera en tiempo de ejecución.</p>
+      <div class="api-pill">api.anthropic.com/v1/messages</div>
+    </div>
+    <div class="api rv d1">
+      <div class="api-top"><div class="api-ic">🎭</div><div><div class="api-nm">Capvital ERP</div><div class="api-src">Playwright headless · Sin API pública</div></div></div>
+      <p class="api-desc">El sync agent navega el ERP propietario sin API pública mediante automatización headless. Extrae reportes de dos subdominios Angular, los transforma y los entrega a Google Sheets, cerrando el ciclo de datos de forma autónoma.</p>
+      <div class="api-pill">logic-sync-agent v1.1.1</div>
+    </div>
+    <div class="api rv d2">
+      <div class="api-top"><div class="api-ic">🔐</div><div><div class="api-nm">Auth interno — JWT HS256</div><div class="api-src">Node.js crypto · passport-jwt · bcryptjs</div></div></div>
+      <p class="api-desc">Verificación criptográfica sin dependencias externas adicionales. Comparación timing-safe para prevenir ataques de temporización. Guard modular por nivel de rol en cada endpoint sensible.</p>
+      <div class="api-pill">crypto.createHmac · timingSafeEqual</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECURITY -->
+<div class="divider"></div>
+<div class="sec z">
+  <div class="s-head">
+    <div class="rv">
+      <span class="s-eye">Seguridad</span>
+      <h2 class="s-title">Construido con<br/>seguridad por diseño</h2>
+    </div>
+  </div>
+  <div class="sec-grid">
+    <div class="secc rv"><div class="secc-ic">🔑</div><div><h4>JWT HS256 con crypto nativo</h4><p>Firma criptográfica en cada request. Comparación timing-safe. Sin dependencias extra — Node.js crypto nativo.</p></div></div>
+    <div class="secc rv d1"><div class="secc-ic">🛡️</div><div><h4>Guards en todos los endpoints</h4><p>10 rutas protegidas por rol. requireAuth, requireAdminMaestro, requireAdmin — separación clara y testeable.</p></div></div>
+    <div class="secc rv d2"><div class="secc-ic">📋</div><div><h4>Audit log inmutable</h4><p>22 tipos de acción registradas. Append-only. Filtrable por usuario, acción y fecha.</p></div></div>
+    <div class="secc rv d3"><div class="secc-ic">🔒</div><div><h4>Auto-bloqueo de sesión</h4><p>5 intentos fallidos → cuenta bloqueada automáticamente. Reactivación manual por administrador.</p></div></div>
+    <div class="secc rv"><div class="secc-ic">🗜️</div><div><h4>Snapshots BYTEA + gzip</h4><p>Compresión nivel 9 — ~10× reducción de tamaño. Evita el límite de 256 MB de PostgreSQL. Backward compatible.</p></div></div>
+    <div class="secc rv d1"><div class="secc-ic">🎭</div><div><h4>Roles granulares</h4><p>6 roles: admin_maestro, admin, gerencia, cartera, ejecutivo, staff. Los ejecutivos solo ven su propia cartera.</p></div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="divider"></div>
+<div class="sec z" id="about">
+  <span class="s-eye rv">Desarrollador</span>
+  <h2 class="s-title rv" style="margin-bottom:2rem">Diseñado, arquitectado<br/>y construido por</h2>
+  <div class="about-card rv">
+    <div class="av">GB</div>
+    <div>
+      <div class="a-name">Gerardo Bejarano</div>
+      <div class="a-role">Administrador de Empresas<br/>orientado al desarrollo de soluciones tecnológicas</div>
+      <p class="a-bio">
+        <strong>Diseñé, arquitecté y construí Logic completamente</strong>, derivado de necesidades
+        reales de operación y del área. El proyecto cubre desde la definición de reglas de negocio
+        financieras hasta la implementación del motor de cálculo, backend seguro, automatización
+        de datos, integraciones con APIs externas y frontend PWA — todo en producción en 2026.
+        <br/><br/>
+        Mi enfoque no es el desarrollo por el desarrollo: es <strong>identificar un problema operativo
+        y resolverlo con la tecnología correcta</strong>, sin sobre-ingeniería y con criterio de negocio.
+      </p>
+      <div class="a-links">
+        <a href="https://www.linkedin.com/in/gerardo-bejarano-005156256/" target="_blank" rel="noopener" class="al">💼 LinkedIn — Gerardo Bejarano</a>
+      </div>
+    </div>
+  </div>
+  <div class="sk-grid">
+    <div class="sk rv"><div class="sk-ic">🧮</div><div class="sk-nm">Motor financiero desde cero</div><div class="sk-tx">Reglas IFRS9, capitalización compuesta, calendarios bancarios — sin librerías de dominio financiero.</div></div>
+    <div class="sk rv d1"><div class="sk-ic">🔄</div><div class="sk-nm">Automatización de datos</div><div class="sk-tx">Sync agent autónomo que navega un ERP sin API usando Playwright y entrega datos vía Google Sheets.</div></div>
+    <div class="sk rv d2"><div class="sk-ic">🧪</div><div class="sk-nm">Testing riguroso</div><div class="sk-tx">563 tests que cubren casos límite de fechas contractuales, umbrales de etapa y capitalización compuesta.</div></div>
+    <div class="sk rv d3"><div class="sk-ic">🔐</div><div class="sk-nm">Seguridad por diseño</div><div class="sk-tx">JWT con verificación criptográfica nativa, roles granulares, audit log inmutable y guards en cada endpoint.</div></div>
+    <div class="sk rv"><div class="sk-ic">📱</div><div class="sk-nm">Frontend + PWA</div><div class="sk-tx">Next.js 14 App Router, TypeScript estricto, instalable como app nativa en iOS y Android.</div></div>
+    <div class="sk rv d1"><div class="sk-ic">🤖</div><div class="sk-nm">IA con datos reales</div><div class="sk-tx">LogicBot usa tool calls para acceder a proyecciones y saldos en lenguaje natural via Anthropic API.</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+<footer class="z">
+  <div class="fl"><strong>Logic</strong> · Credit Portfolio Platform · <strong>Gerardo Bejarano</strong> · 2026</div>
+  <div class="fr">
+    <a href="#engine">Motor</a>
+    <a href="#stack">Stack</a>
+    <a href="#apis">APIs</a>
+    
+  </div>
+</footer>
+
+<script>
+// nav scroll
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('on',scrollY>60),{passive:true});
+
+// reveal
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')})},{threshold:.1,rootMargin:'0px 0px -32px 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// counters
+function count(el,to,dur=1800){
+  const s=performance.now();
+  const u=n=>{
+    const p=Math.min((n-s)/dur,1);
+    const e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(e*to);
+    if(p<1)requestAnimationFrame(u);
+  };
+  requestAnimationFrame(u);
+}
+const ho=new IntersectionObserver(([e])=>{
+  if(e.isIntersecting){
+    setTimeout(()=>count(document.getElementById('c1'),563),900);
+    setTimeout(()=>count(document.getElementById('c2'),4),1000);
+    setTimeout(()=>count(document.getElementById('c3'),7),1100);
+    setTimeout(()=>count(document.getElementById('c4'),7),1200);
+    ho.disconnect();
+  }
+},{threshold:.3});
+ho.observe(document.querySelector('.hero'));
+</script>
+</body>
+</html>
