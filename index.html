@@ -397,8 +397,9 @@ footer{
 
   <p class="h-desc">
     Plataforma interna de gestión de cartera crediticia que proyecta saldos día a día,
-    clasifica riesgo IFRS9, automatiza cobranza y centraliza reportes financieros
-    exportables — construida para resolver necesidades reales de operación.
+    clasifica riesgo IFRS9, automatiza cobranza y reportes regulatorios, e integra
+    inteligencia del cliente y BI histórico — construida para resolver necesidades
+    reales de operación.
   </p>
 
   <div class="h-act">
@@ -420,7 +421,7 @@ footer{
       <div class="met-lbl">APIs integradas</div>
     </div>
     <div class="met">
-      <div class="met-val">V<span id="c4">0</span></div>
+      <div class="met-val">V7.<span id="c4">0</span></div>
       <div class="met-lbl">Versión en producción</div>
     </div>
   </div>
@@ -453,24 +454,24 @@ footer{
       <p>Etapas E1 / E2 / E3 calculadas automáticamente según días de atraso, tipo de crédito y esquema de cobro. Separación VE / VNE en Etapa 3.</p>
     </div>
     <div class="feat">
+      <div class="feat-icon">💰</div>
+      <h4>Cobranza integral</h4>
+      <p>Cuadro de vencimientos con adeudo proyectado al día límite de pago, dashboard deber-ser vs cobrado con proyección de cierre y recordatorios multicanal a clientes (WhatsApp + correo) con flujo configurable.</p>
+    </div>
+    <div class="feat">
       <div class="feat-icon">📋</div>
-      <h4>Reportes exportables</h4>
-      <p>Cuadro de Saldos, Cobranza y Moonflow en XLSX (con fórmulas SUM) y PDF. Consolidado MXN con tipo de cambio Banxico en tiempo real.</p>
+      <h4>Reportes y regulatorios</h4>
+      <p>Cuadro de Saldos, Cobranza y Moonflow en XLSX y PDF, más reportes regulatorios: Anexo 5 NAFIN, CONDUSEF y Bancomext F13. Consolidado MXN con tipo de cambio Banxico en tiempo real.</p>
     </div>
     <div class="feat">
-      <div class="feat-icon">🔔</div>
-      <h4>Notificaciones automáticas</h4>
-      <p>Alertas a tesorería por vencimientos de fondeadores y detección temprana de clientes en cartera vencida, vía Gmail API.</p>
-    </div>
-    <div class="feat">
-      <div class="feat-icon">📱</div>
-      <h4>PWA instalable</h4>
-      <p>Funciona como app nativa en iOS y Android sin pasar por tiendas. Tab bar móvil, scroll horizontal en tablas.</p>
+      <div class="feat-icon">🧠</div>
+      <h4>Inteligencia del Cliente y BI</h4>
+      <p>Ficha 360° por cliente que cruza facturación SAT, Buró de Crédito y comportamiento interno en una categoría de riesgo. BI histórico de cartera con roll-rates, cosechas y análisis generado por IA.</p>
     </div>
     <div class="feat">
       <div class="feat-icon">🤖</div>
       <h4>LogicBot — IA integrada</h4>
-      <p>Asistente que consulta proyecciones, cuadros de vencimiento y saldos en lenguaje natural mediante tool calls sobre la API de Anthropic.</p>
+      <p>Agente IA en la app y en Slack: consulta proyecciones, saldos y cobranza con 18 herramientas sobre datos reales de cartera. Las alertas automáticas a tesorería llegan por correo y Slack.</p>
     </div>
   </div>
 
@@ -498,20 +499,20 @@ footer{
         <span class="tl tc0">&nbsp; diasAtraso:      <span class="tc4">0</span></span>
         <span class="tl tc5">}</span>
         <span class="tl">&nbsp;</span>
-        <span class="tl tc0">// 563 tests · <span class="tc2">all passed</span></span>
+        <span class="tl tc0">// 1168 tests · <span class="tc2">all passed</span></span>
         <span class="tl tc1">$ npx vitest run<span class="cur"></span></span>
       </div>
     </div>
     <div class="stat-col rv d2">
       <div class="stat-card">
-        <div class="sc-val">563</div>
+        <div class="sc-val">1168</div>
         <div class="sc-lbl">Tests automatizados</div>
-        <div class="sc-sub">Vitest · 100% passing</div>
+        <div class="sc-sub">Vitest · 100% passing · 0 skips</div>
       </div>
       <div class="stat-card">
-        <div class="sc-val">V<em>7</em></div>
+        <div class="sc-val">V<em>7.28</em></div>
         <div class="sc-lbl">Versión en producción</div>
-        <div class="sc-sub">Railway · Deploy continuo</div>
+        <div class="sc-sub">Railway · Deploy con gate manual</div>
       </div>
       <div class="stat-card">
         <div class="sc-val"><em>4</em></div>
@@ -564,11 +565,11 @@ footer{
   </div>
 
   <div class="arch rv" style="margin-top:1.25rem">
-    <div class="an"><div class="arr">→</div><div class="an-ic">☁️</div><div class="an-nm">Fuente</div><div class="ai">Capvital ERP</div><div class="ai">Google Sheets API</div><div class="ai">Sync 2× al día</div></div>
+    <div class="an"><div class="arr">→</div><div class="an-ic">☁️</div><div class="an-nm">Fuente</div><div class="ai">Capvital ERP</div><div class="ai">Google Sheets API</div><div class="ai">Sync agent + cron</div></div>
     <div class="an"><div class="arr">→</div><div class="an-ic">⚙️</div><div class="an-nm">Motor</div><div class="ai">M1 — Periodo</div><div class="ai">M2 — Interés</div><div class="ai">M3 — IFRS9</div><div class="ai">M4 — Proyección</div></div>
     <div class="an"><div class="arr">→</div><div class="an-ic">🗄️</div><div class="an-nm">Persistencia</div><div class="ai">PostgreSQL</div><div class="ai">BYTEA + gzip</div><div class="ai">Auth + Auditoría</div></div>
     <div class="an"><div class="arr">→</div><div class="an-ic">🖥️</div><div class="an-nm">Backend</div><div class="ai">NestJS + Prisma</div><div class="ai">JWT HS256</div><div class="ai">Roles + Guards</div></div>
-    <div class="an"><div class="an-ic">🎨</div><div class="an-nm">Frontend</div><div class="ai">Next.js 14 App Router</div><div class="ai">TypeScript estricto</div><div class="ai">PWA · Mobile</div></div>
+    <div class="an"><div class="an-ic">🎨</div><div class="an-nm">Frontend</div><div class="ai">Next.js 14 App Router</div><div class="ai">TypeScript estricto</div><div class="ai">ECharts · Mobile</div></div>
   </div>
 </div>
 
@@ -588,16 +589,16 @@ footer{
       <div class="tc rv d2"><div class="tc-icon" style="background:rgba(224,25,25,.12)">🐱</div><div class="tc-name">NestJS</div><div class="tc-role">Backend modular, DI, Guards</div><div class="tc-tag">Backend</div></div>
       <div class="tc rv d3"><div class="tc-icon" style="background:rgba(45,195,150,.1)">🔺</div><div class="tc-name">Prisma ORM</div><div class="tc-role">Schema declarativo, type-safe</div><div class="tc-tag">Database</div></div>
       <div class="tc rv"><div class="tc-icon" style="background:rgba(50,103,220,.12)">🐘</div><div class="tc-name">PostgreSQL</div><div class="tc-role">JSONB, BYTEA+gzip snapshots</div><div class="tc-tag">Database</div></div>
-      <div class="tc rv d1"><div class="tc-icon" style="background:rgba(255,200,0,.08)">⚡</div><div class="tc-name">Vitest</div><div class="tc-role">563 tests · Motor financiero</div><div class="tc-tag">Testing</div></div>
+      <div class="tc rv d1"><div class="tc-icon" style="background:rgba(255,200,0,.08)">⚡</div><div class="tc-name">Vitest</div><div class="tc-role">1168 tests · Motor financiero</div><div class="tc-tag">Testing</div></div>
       <div class="tc rv d2"><div class="tc-icon" style="background:rgba(6,182,212,.1)">💧</div><div class="tc-name">decimal.js</div><div class="tc-role">Precisión arbitraria, sin float</div><div class="tc-tag">Aritmética</div></div>
       <div class="tc rv d3"><div class="tc-icon" style="background:rgba(37,99,235,.1)">🚂</div><div class="tc-name">Railway</div><div class="tc-role">Deploy + PostgreSQL addon</div><div class="tc-tag">Infra</div></div>
-      <div class="tc rv"><div class="tc-icon" style="background:rgba(255,100,0,.08)">📊</div><div class="tc-name">ExcelJS</div><div class="tc-role">XLSX con fórmulas SUM</div><div class="tc-tag">Exports</div></div>
+      <div class="tc rv"><div class="tc-icon" style="background:rgba(255,100,0,.08)">📊</div><div class="tc-name">ExcelJS</div><div class="tc-role">Exports XLSX desde cero</div><div class="tc-tag">Exports</div></div>
       <div class="tc rv d1"><div class="tc-icon" style="background:rgba(220,38,38,.08)">📄</div><div class="tc-name">pdf-lib</div><div class="tc-role">PDF en servidor, Railway-safe</div><div class="tc-tag">Exports</div></div>
-      <div class="tc rv d2"><div class="tc-icon" style="background:rgba(255,255,255,.05)">📦</div><div class="tc-name">PWA</div><div class="tc-role">manifest.json + service worker</div><div class="tc-tag">Mobile</div></div>
+      <div class="tc rv d2"><div class="tc-icon" style="background:rgba(6,182,212,.1)">🌊</div><div class="tc-name">Tailwind CSS</div><div class="tc-role">Estilos, dark/light mode</div><div class="tc-tag">Frontend</div></div>
       <div class="tc rv d3"><div class="tc-icon" style="background:rgba(22,163,74,.08)">🎭</div><div class="tc-name">Playwright</div><div class="tc-role">Sync agent Capvital → Sheets</div><div class="tc-tag">Automatización</div></div>
-      <div class="tc rv"><div class="tc-icon" style="background:rgba(220,88,42,.08)">📈</div><div class="tc-name">Recharts</div><div class="tc-role">Gráficas IFRS9, proyección</div><div class="tc-tag">Charts</div></div>
-      <div class="tc rv d1"><div class="tc-icon" style="background:rgba(37,99,235,.1)">🔐</div><div class="tc-name">JWT HS256</div><div class="tc-role">Auth stateless, 8h expiración</div><div class="tc-tag">Seguridad</div></div>
-      <div class="tc rv d2"><div class="tc-icon" style="background:rgba(255,180,0,.06)">🤖</div><div class="tc-name">Anthropic API</div><div class="tc-role">LogicBot — IA con tool calls</div><div class="tc-tag">AI</div></div>
+      <div class="tc rv"><div class="tc-icon" style="background:rgba(220,88,42,.08)">📈</div><div class="tc-name">ECharts</div><div class="tc-role">BI, dashboards, proyección</div><div class="tc-tag">Charts</div></div>
+      <div class="tc rv d1"><div class="tc-icon" style="background:rgba(37,99,235,.1)">🔐</div><div class="tc-name">JWT + MFA</div><div class="tc-role">HS256, 4h + TOTP obligatorio</div><div class="tc-tag">Seguridad</div></div>
+      <div class="tc rv d2"><div class="tc-icon" style="background:rgba(255,180,0,.06)">🤖</div><div class="tc-name">Anthropic API</div><div class="tc-role">LogicBot + analista BI</div><div class="tc-tag">AI</div></div>
       <div class="tc rv d3"><div class="tc-icon" style="background:rgba(66,133,244,.1)">📧</div><div class="tc-name">Gmail API</div><div class="tc-role">Notificaciones + monitoreo</div><div class="tc-tag">Integración</div></div>
     </div>
   </div>
@@ -615,7 +616,7 @@ footer{
   <div class="api-grid">
     <div class="api rv">
       <div class="api-top"><div class="api-ic">📊</div><div><div class="api-nm">Google Sheets API</div><div class="api-src">Google Cloud · OAuth2 · spreadsheets.readonly</div></div></div>
-      <p class="api-desc">Fuente primaria de datos de cartera. Logic sincroniza Cartera Activa, Amortizaciones y CXC dos veces al día. El sync agent normaliza los datos antes de ingresarlos al motor de cálculo.</p>
+      <p class="api-desc">Fuente primaria de datos de cartera. Logic sincroniza Cartera Activa, Amortizaciones, Cartera Pasiva y CXC con temporizadores programados (cron propio para CXC). El sync agent normaliza los datos antes de ingresarlos al motor de cálculo.</p>
       <div class="api-pill">sheets.googleapis.com v4</div>
     </div>
     <div class="api rv d1">
@@ -624,23 +625,38 @@ footer{
       <div class="api-pill">SIE — ie-tipo-cambio</div>
     </div>
     <div class="api rv d2">
-      <div class="api-top"><div class="api-ic">📧</div><div><div class="api-nm">Gmail API</div><div class="api-src">Google · OAuth2 · IMAP + SMTP</div></div></div>
-      <p class="api-desc">Dos casos de uso críticos: (1) notificaciones automáticas a tesorería sobre próximos vencimientos con fondeadores, y (2) detección temprana de clientes en cartera vencida mediante monitoreo automatizado de alertas por correo.</p>
+      <div class="api-top"><div class="api-ic">📧</div><div><div class="api-nm">Gmail API</div><div class="api-src">Google · OAuth2 · Sin SMTP</div></div></div>
+      <p class="api-desc">Tres casos de uso: (1) alertas automáticas a tesorería y cobranza — vencimientos con fondeadores, riesgo de cartera vencida y recalificación de líneas, (2) envío masivo de reportes por ejecutivo con adjuntos, y (3) códigos de recuperación de contraseña al correo del usuario.</p>
       <div class="api-pill">gmail.googleapis.com</div>
     </div>
     <div class="api rv">
       <div class="api-top"><div class="api-ic">🤖</div><div><div class="api-nm">Anthropic API</div><div class="api-src">Claude · Tool Use · Messages API</div></div></div>
-      <p class="api-desc">Alimenta LogicBot: asistente IA que consulta proyecciones, cuadros de vencimiento y saldos en lenguaje natural. Usa tool calls para acceder a datos reales de cartera en tiempo de ejecución.</p>
+      <p class="api-desc">Alimenta LogicBot (en la app y en Slack) y al analista del módulo BI: análisis de cartera generado por IA sobre cierres históricos. Usa tool calls para acceder a datos reales de cartera en tiempo de ejecución.</p>
       <div class="api-pill">api.anthropic.com/v1/messages</div>
     </div>
     <div class="api rv d1">
       <div class="api-top"><div class="api-ic">🎭</div><div><div class="api-nm">Capvital ERP</div><div class="api-src">Playwright headless · Sin API pública</div></div></div>
       <p class="api-desc">El sync agent navega el ERP propietario sin API pública mediante automatización headless. Extrae reportes de dos subdominios Angular, los transforma y los entrega a Google Sheets, cerrando el ciclo de datos de forma autónoma.</p>
-      <div class="api-pill">logic-sync-agent v1.1.1</div>
+      <div class="api-pill">logic-sync-agent v1.6</div>
     </div>
     <div class="api rv d2">
-      <div class="api-top"><div class="api-ic">🔐</div><div><div class="api-nm">Auth interno — JWT HS256</div><div class="api-src">Node.js crypto · passport-jwt · bcryptjs</div></div></div>
-      <p class="api-desc">Verificación criptográfica sin dependencias externas adicionales. Comparación timing-safe para prevenir ataques de temporización. Guard modular por nivel de rol en cada endpoint sensible.</p>
+      <div class="api-top"><div class="api-ic">🧠</div><div><div class="api-nm">Syntage — Datos SAT</div><div class="api-src">REST · Server-side only · Caché PostgreSQL</div></div></div>
+      <p class="api-desc">Datos fiscales y financieros del cliente (facturación CFDI, estados financieros, concentración comercial) para la ficha 360° del módulo Inteligencia. Las credenciales SAT del cliente nunca pasan por Logic.</p>
+      <div class="api-pill">api.syntage.com</div>
+    </div>
+    <div class="api rv">
+      <div class="api-top"><div class="api-ic">💬</div><div><div class="api-nm">Slack API</div><div class="api-src">Events API + Web API · Firma verificada</div></div></div>
+      <p class="api-desc">LogicBot responde en threads de Slack con cola de jobs en PostgreSQL y memoria conversacional de 30 minutos. Cada evento se verifica criptográficamente y el acceso es por whitelist fail-closed. También canales de alertas y forecast de tesorería.</p>
+      <div class="api-pill">slack.com/api · events + chat</div>
+    </div>
+    <div class="api rv d1">
+      <div class="api-top"><div class="api-ic">📲</div><div><div class="api-nm">Twilio — WhatsApp</div><div class="api-src">Content API · Plantillas aprobadas por Meta</div></div></div>
+      <p class="api-desc">Recordatorios de cobranza multicanal con flujo configurable por días de impago. Opera con "Modo activo" apagado por default: registra cada envío sin disparar nada hasta activarse explícitamente.</p>
+      <div class="api-pill">api.twilio.com · Content API</div>
+    </div>
+    <div class="api rv d2">
+      <div class="api-top"><div class="api-ic">🔐</div><div><div class="api-nm">Auth interno — JWT + MFA</div><div class="api-src">Node.js crypto · passport-jwt · bcryptjs · TOTP</div></div></div>
+      <p class="api-desc">Verificación criptográfica con comparación timing-safe, expiración de 4 horas y MFA (TOTP) obligatorio para toda cuenta nueva. Guard modular por rol y permiso en cada endpoint sensible.</p>
       <div class="api-pill">crypto.createHmac · timingSafeEqual</div>
     </div>
   </div>
@@ -654,14 +670,19 @@ footer{
       <span class="s-eye">Seguridad</span>
       <h2 class="s-title">Construido con<br/>seguridad por diseño</h2>
     </div>
+    <p class="s-body rv d1">
+      Logic opera datos financieros reales, así que la seguridad es proceso, no solo features:
+      auditoría de seguridad completa en 2026, CI en cada PR, revisión de seguridad en todo
+      cambio sensible y aprobación humana antes de cada deploy a producción.
+    </p>
   </div>
   <div class="sec-grid">
-    <div class="secc rv"><div class="secc-ic">🔑</div><div><h4>JWT HS256 con crypto nativo</h4><p>Firma criptográfica en cada request. Comparación timing-safe. Sin dependencias extra — Node.js crypto nativo.</p></div></div>
-    <div class="secc rv d1"><div class="secc-ic">🛡️</div><div><h4>Guards en todos los endpoints</h4><p>10 rutas protegidas por rol. requireAuth, requireAdminMaestro, requireAdmin — separación clara y testeable.</p></div></div>
-    <div class="secc rv d2"><div class="secc-ic">📋</div><div><h4>Audit log inmutable</h4><p>22 tipos de acción registradas. Append-only. Filtrable por usuario, acción y fecha.</p></div></div>
-    <div class="secc rv d3"><div class="secc-ic">🔒</div><div><h4>Auto-bloqueo de sesión</h4><p>5 intentos fallidos → cuenta bloqueada automáticamente. Reactivación manual por administrador.</p></div></div>
-    <div class="secc rv"><div class="secc-ic">🗜️</div><div><h4>Snapshots BYTEA + gzip</h4><p>Compresión nivel 9 — ~10× reducción de tamaño. Evita el límite de 256 MB de PostgreSQL. Backward compatible.</p></div></div>
-    <div class="secc rv d1"><div class="secc-ic">🎭</div><div><h4>Roles granulares</h4><p>6 roles: admin_maestro, admin, gerencia, cartera, ejecutivo, staff. Los ejecutivos solo ven su propia cartera.</p></div></div>
+    <div class="secc rv"><div class="secc-ic">🔑</div><div><h4>Autenticación reforzada</h4><p>JWT HS256 con comparación timing-safe y expiración de 4 horas. MFA (TOTP) obligatorio en toda cuenta nueva. Auto-bloqueo tras 5 intentos fallidos + rate-limit por IP.</p></div></div>
+    <div class="secc rv d1"><div class="secc-ic">🛡️</div><div><h4>Fail-closed por diseño</h4><p>Todo endpoint nace cerrado: guard global en el backend, rutas públicas solo por excepción explícita y permisos evaluados siempre en el servidor — la UI nunca es la única barrera.</p></div></div>
+    <div class="secc rv d2"><div class="secc-ic">🎭</div><div><h4>Roles y scope de cartera</h4><p>8 roles y 24 permisos granulares con overrides por usuario. Los ejecutivos solo ven su cartera: el filtro se deriva del token firmado, nunca de lo que envía el cliente.</p></div></div>
+    <div class="secc rv d3"><div class="secc-ic">📋</div><div><h4>Auditoría completa</h4><p>Audit log append-only de acciones y logins, filtrable por usuario, acción y fecha. Los módulos sensibles (Inteligencia, agente Slack, notificaciones) llevan auditoría propia.</p></div></div>
+    <div class="secc rv"><div class="secc-ic">🧪</div><div><h4>Endurecimiento continuo</h4><p>Auditoría de seguridad 2026: superficie legacy purgada, anti-inyección de fórmulas en exports, límites y rate-limit en uploads, y tests de seguridad dentro de la suite.</p></div></div>
+    <div class="secc rv d1"><div class="secc-ic">🚦</div><div><h4>Aislamiento y deploy controlado</h4><p>Ambientes dev y prod totalmente aislados: secretos, tokens y datos separados. Secretos solo en variables de entorno. Deploy a producción con gate manual — un humano entre el merge y prod.</p></div></div>
   </div>
 </div>
 
@@ -679,7 +700,7 @@ footer{
         <strong>Diseñé, arquitecté y construí Logic completamente</strong>, derivado de necesidades
         reales de operación y del área. El proyecto cubre desde la definición de reglas de negocio
         financieras hasta la implementación del motor de cálculo, backend seguro, automatización
-        de datos, integraciones con APIs externas y frontend PWA — todo en producción en 2026.
+        de datos, integraciones con APIs externas y frontend web — todo en producción en 2026.
         <br/><br/>
         Mi enfoque no es el desarrollo por el desarrollo: es <strong>identificar un problema operativo
         y resolverlo con la tecnología correcta</strong>, sin sobre-ingeniería y con criterio de negocio.
@@ -692,10 +713,10 @@ footer{
   <div class="sk-grid">
     <div class="sk rv"><div class="sk-ic">🧮</div><div class="sk-nm">Motor financiero desde cero</div><div class="sk-tx">Reglas IFRS9, capitalización compuesta, calendarios bancarios — sin librerías de dominio financiero.</div></div>
     <div class="sk rv d1"><div class="sk-ic">🔄</div><div class="sk-nm">Automatización de datos</div><div class="sk-tx">Sync agent autónomo que navega un ERP sin API usando Playwright y entrega datos vía Google Sheets.</div></div>
-    <div class="sk rv d2"><div class="sk-ic">🧪</div><div class="sk-nm">Testing riguroso</div><div class="sk-tx">563 tests que cubren casos límite de fechas contractuales, umbrales de etapa y capitalización compuesta.</div></div>
-    <div class="sk rv d3"><div class="sk-ic">🔐</div><div class="sk-nm">Seguridad por diseño</div><div class="sk-tx">JWT con verificación criptográfica nativa, roles granulares, audit log inmutable y guards en cada endpoint.</div></div>
-    <div class="sk rv"><div class="sk-ic">📱</div><div class="sk-nm">Frontend + PWA</div><div class="sk-tx">Next.js 14 App Router, TypeScript estricto, instalable como app nativa en iOS y Android.</div></div>
-    <div class="sk rv d1"><div class="sk-ic">🤖</div><div class="sk-nm">IA con datos reales</div><div class="sk-tx">LogicBot usa tool calls para acceder a proyecciones y saldos en lenguaje natural via Anthropic API.</div></div>
+    <div class="sk rv d2"><div class="sk-ic">🧪</div><div class="sk-nm">Testing riguroso</div><div class="sk-tx">1168 tests que cubren casos límite de fechas contractuales, umbrales de etapa y capitalización compuesta.</div></div>
+    <div class="sk rv d3"><div class="sk-ic">🔐</div><div class="sk-nm">Seguridad por diseño</div><div class="sk-tx">JWT + MFA TOTP, roles granulares, audit log inmutable y guards fail-closed en cada endpoint.</div></div>
+    <div class="sk rv"><div class="sk-ic">📊</div><div class="sk-nm">Data & BI</div><div class="sk-tx">Panel BI histórico con ECharts: roll-rates, cosechas, estacionalidad y análisis de cartera generado por IA.</div></div>
+    <div class="sk rv d1"><div class="sk-ic">🤖</div><div class="sk-nm">IA con datos reales</div><div class="sk-tx">LogicBot usa tool calls para acceder a proyecciones y saldos en lenguaje natural, en la app y en Slack.</div></div>
   </div>
 </div>
 
@@ -732,10 +753,10 @@ function count(el,to,dur=1800){
 }
 const ho=new IntersectionObserver(([e])=>{
   if(e.isIntersecting){
-    setTimeout(()=>count(document.getElementById('c1'),563),900);
+    setTimeout(()=>count(document.getElementById('c1'),1168),900);
     setTimeout(()=>count(document.getElementById('c2'),4),1000);
-    setTimeout(()=>count(document.getElementById('c3'),7),1100);
-    setTimeout(()=>count(document.getElementById('c4'),7),1200);
+    setTimeout(()=>count(document.getElementById('c3'),8),1100);
+    setTimeout(()=>count(document.getElementById('c4'),28),1200);
     ho.disconnect();
   }
 },{threshold:.3});
