@@ -456,7 +456,7 @@ footer{
     <div class="feat">
       <div class="feat-icon">💰</div>
       <h4>Cobranza integral</h4>
-      <p>Cuadro de vencimientos con adeudo proyectado al día límite de pago, dashboard deber-ser vs cobrado con proyección de cierre y recordatorios multicanal a clientes (WhatsApp + correo) con flujo configurable.</p>
+      <p>Seguimiento de vencimientos con adeudo proyectado, dashboard de avance de cobranza con proyección de cierre y recordatorios multicanal automatizados con flujo configurable.</p>
     </div>
     <div class="feat">
       <div class="feat-icon">📋</div>
@@ -466,12 +466,12 @@ footer{
     <div class="feat">
       <div class="feat-icon">🧠</div>
       <h4>Inteligencia del Cliente y BI</h4>
-      <p>Ficha 360° por cliente que cruza facturación SAT, Buró de Crédito y comportamiento interno en una categoría de riesgo. BI histórico de cartera con roll-rates, cosechas y análisis generado por IA.</p>
+      <p>Ficha 360° por cliente que cruza información fiscal, de buró de crédito y comportamiento interno en una categoría de riesgo. BI histórico de cartera con análisis generado por IA.</p>
     </div>
     <div class="feat">
       <div class="feat-icon">🤖</div>
       <h4>LogicBot — IA integrada</h4>
-      <p>Agente IA en la app y en Slack: consulta proyecciones, saldos y cobranza con 18 herramientas sobre datos reales de cartera. Las alertas automáticas a tesorería llegan por correo y Slack.</p>
+      <p>Agente IA en la app y en Slack: consulta proyecciones, saldos y cobranza en lenguaje natural sobre datos reales de cartera. Las alertas automáticas llegan por correo y Slack.</p>
     </div>
   </div>
 
@@ -483,18 +483,18 @@ footer{
         <span class="ttl">logic — motor M4 · proyección diaria</span>
       </div>
       <div class="tbody">
-        <span class="tl tc0">// proyectarDisposicion( folio: 13015 )</span>
+        <span class="tl tc0">// proyectarDisposicion( folio: 12345 )</span>
         <span class="tl tc1">import <span class="tc4">{ proyectarDisposicion }</span> from <span class="tc3">'@engine/proyeccion'</span></span>
         <span class="tl">&nbsp;</span>
         <span class="tl tc0">// Ejecutando 7 pasos diarios × 156 días</span>
-        <span class="tl tc2">✓ <span class="tc4">M1</span> <span class="tc0">fechas Fc / Fp / Fi · DHA</span></span>
+        <span class="tl tc2">✓ <span class="tc4">M1</span> <span class="tc0">fechas de periodo · día hábil</span></span>
         <span class="tl tc2">✓ <span class="tc4">M2</span> <span class="tc0">interés ordinario + moratorio</span></span>
         <span class="tl tc2">✓ <span class="tc4">M3</span> <span class="tc0">IFRS9 → E1 · diasAtraso: 0</span></span>
         <span class="tl tc2">✓ <span class="tc4">M4</span> <span class="tc0">snapshot guardado en PostgreSQL</span></span>
         <span class="tl">&nbsp;</span>
         <span class="tl"><span class="tc3">resultado</span><span class="tc0"> = </span><span class="tc5">{</span></span>
-        <span class="tl tc0">&nbsp; capitalVigente:  <span class="tc4">$4,200,000.00</span></span>
-        <span class="tl tc0">&nbsp; refExigible:     <span class="tc4">$187,456.23</span></span>
+        <span class="tl tc0">&nbsp; capitalVigente:  <span class="tc4">$1,000,000.00</span></span>
+        <span class="tl tc0">&nbsp; refExigible:     <span class="tc4">$48,750.00</span></span>
         <span class="tl tc0">&nbsp; etapaIFRS9:      <span class="tc2">"E1"</span></span>
         <span class="tl tc0">&nbsp; diasAtraso:      <span class="tc4">0</span></span>
         <span class="tl tc5">}</span>
@@ -533,7 +533,7 @@ footer{
     </div>
     <p class="s-body rv d1">
       Diseño modular estricto. Ningún módulo duplica lógica de otro. Si cambia M2, el cambio
-      se propaga a cobranza, cuadro de saldos, Moonflow y LogicBot de forma automática.
+      se propaga a cobranza, reportes y LogicBot de forma automática.
     </p>
   </div>
 
@@ -542,7 +542,7 @@ footer{
       <div class="eng-num">M1</div>
       <div class="eng-name">Periodo</div>
       <div class="eng-tag">Calendario operativo</div>
-      <div class="eng-desc">Calcula Fc, Fp y Fi para cada vencimiento. Aplica reglas DHA / DHS, calendario bancario mexicano y sub-periodos mensuales para cobro periódico.</div>
+      <div class="eng-desc">Calcula las fechas clave de cada vencimiento: corte, límite de pago e inicio de impago. Aplica reglas de día hábil y calendarios bancarios.</div>
     </div>
     <div class="eng rv d1">
       <div class="eng-num">M2</div>
@@ -554,7 +554,7 @@ footer{
       <div class="eng-num">M3</div>
       <div class="eng-name">Etapas</div>
       <div class="eng-tag">Clasificación IFRS9</div>
-      <div class="eng-desc">Reclasifica saldos al cruzar umbrales de atraso. Separa VE / VNE. Regla E2 especial para capitalización con amortizaciones ≤ 45 días.</div>
+      <div class="eng-desc">Reclasifica saldos al cruzar umbrales de atraso, con reglas específicas por producto y esquema de cobro. Separa saldos exigibles y no exigibles.</div>
     </div>
     <div class="eng rv d3">
       <div class="eng-num">M4</div>
@@ -565,7 +565,7 @@ footer{
   </div>
 
   <div class="arch rv" style="margin-top:1.25rem">
-    <div class="an"><div class="arr">→</div><div class="an-ic">☁️</div><div class="an-nm">Fuente</div><div class="ai">Capvital ERP</div><div class="ai">Google Sheets API</div><div class="ai">Sync agent + cron</div></div>
+    <div class="an"><div class="arr">→</div><div class="an-ic">☁️</div><div class="an-nm">Fuente</div><div class="ai">ERP de origen</div><div class="ai">Google Sheets API</div><div class="ai">Sync agent + cron</div></div>
     <div class="an"><div class="arr">→</div><div class="an-ic">⚙️</div><div class="an-nm">Motor</div><div class="ai">M1 — Periodo</div><div class="ai">M2 — Interés</div><div class="ai">M3 — IFRS9</div><div class="ai">M4 — Proyección</div></div>
     <div class="an"><div class="arr">→</div><div class="an-ic">🗄️</div><div class="an-nm">Persistencia</div><div class="ai">PostgreSQL</div><div class="ai">BYTEA + gzip</div><div class="ai">Auth + Auditoría</div></div>
     <div class="an"><div class="arr">→</div><div class="an-ic">🖥️</div><div class="an-nm">Backend</div><div class="ai">NestJS + Prisma</div><div class="ai">JWT HS256</div><div class="ai">Roles + Guards</div></div>
@@ -595,7 +595,7 @@ footer{
       <div class="tc rv"><div class="tc-icon" style="background:rgba(255,100,0,.08)">📊</div><div class="tc-name">ExcelJS</div><div class="tc-role">Exports XLSX desde cero</div><div class="tc-tag">Exports</div></div>
       <div class="tc rv d1"><div class="tc-icon" style="background:rgba(220,38,38,.08)">📄</div><div class="tc-name">pdf-lib</div><div class="tc-role">PDF en servidor, Railway-safe</div><div class="tc-tag">Exports</div></div>
       <div class="tc rv d2"><div class="tc-icon" style="background:rgba(6,182,212,.1)">🌊</div><div class="tc-name">Tailwind CSS</div><div class="tc-role">Estilos, dark/light mode</div><div class="tc-tag">Frontend</div></div>
-      <div class="tc rv d3"><div class="tc-icon" style="background:rgba(22,163,74,.08)">🎭</div><div class="tc-name">Playwright</div><div class="tc-role">Sync agent Capvital → Sheets</div><div class="tc-tag">Automatización</div></div>
+      <div class="tc rv d3"><div class="tc-icon" style="background:rgba(22,163,74,.08)">🎭</div><div class="tc-name">Playwright</div><div class="tc-role">Sync agent ERP → Sheets</div><div class="tc-tag">Automatización</div></div>
       <div class="tc rv"><div class="tc-icon" style="background:rgba(220,88,42,.08)">📈</div><div class="tc-name">ECharts</div><div class="tc-role">BI, dashboards, proyección</div><div class="tc-tag">Charts</div></div>
       <div class="tc rv d1"><div class="tc-icon" style="background:rgba(37,99,235,.1)">🔐</div><div class="tc-name">JWT + MFA</div><div class="tc-role">HS256, 4h + TOTP obligatorio</div><div class="tc-tag">Seguridad</div></div>
       <div class="tc rv d2"><div class="tc-icon" style="background:rgba(255,180,0,.06)">🤖</div><div class="tc-name">Anthropic API</div><div class="tc-role">LogicBot + analista BI</div><div class="tc-tag">AI</div></div>
@@ -616,42 +616,42 @@ footer{
   <div class="api-grid">
     <div class="api rv">
       <div class="api-top"><div class="api-ic">📊</div><div><div class="api-nm">Google Sheets API</div><div class="api-src">Google Cloud · OAuth2 · spreadsheets.readonly</div></div></div>
-      <p class="api-desc">Fuente primaria de datos de cartera. Logic sincroniza Cartera Activa, Amortizaciones, Cartera Pasiva y CXC con temporizadores programados (cron propio para CXC). El sync agent normaliza los datos antes de ingresarlos al motor de cálculo.</p>
+      <p class="api-desc">Fuente primaria de datos de cartera, sincronizada de forma programada. El sync agent normaliza los datos antes de ingresarlos al motor de cálculo.</p>
       <div class="api-pill">sheets.googleapis.com v4</div>
     </div>
     <div class="api rv d1">
       <div class="api-top"><div class="api-ic">🏦</div><div><div class="api-nm">Banxico — Tipo de Cambio</div><div class="api-src">Banco de México · REST · Dato oficial diario</div></div></div>
-      <p class="api-desc">Consulta el tipo de cambio FIX para convertir saldos USD a MXN en el Cuadro de Saldos consolidado. Se ejecuta en tiempo de generación de reporte, no en caché estático.</p>
+      <p class="api-desc">Consulta el tipo de cambio FIX para convertir saldos USD a MXN en los reportes consolidados. Se ejecuta en tiempo de generación de reporte, no en caché estático.</p>
       <div class="api-pill">SIE — ie-tipo-cambio</div>
     </div>
     <div class="api rv d2">
       <div class="api-top"><div class="api-ic">📧</div><div><div class="api-nm">Gmail API</div><div class="api-src">Google · OAuth2 · Sin SMTP</div></div></div>
-      <p class="api-desc">Tres casos de uso: (1) alertas automáticas a tesorería y cobranza — vencimientos con fondeadores, riesgo de cartera vencida y recalificación de líneas, (2) envío masivo de reportes por ejecutivo con adjuntos, y (3) códigos de recuperación de contraseña al correo del usuario.</p>
+      <p class="api-desc">Alertas operativas automáticas al equipo, envío de reportes con adjuntos y flujos de cuenta como la recuperación de contraseña — todo vía OAuth2, sin SMTP.</p>
       <div class="api-pill">gmail.googleapis.com</div>
     </div>
     <div class="api rv">
       <div class="api-top"><div class="api-ic">🤖</div><div><div class="api-nm">Anthropic API</div><div class="api-src">Claude · Tool Use · Messages API</div></div></div>
-      <p class="api-desc">Alimenta LogicBot (en la app y en Slack) y al analista del módulo BI: análisis de cartera generado por IA sobre cierres históricos. Usa tool calls para acceder a datos reales de cartera en tiempo de ejecución.</p>
+      <p class="api-desc">Alimenta LogicBot (en la app y en Slack) y el análisis de cartera generado por IA del módulo BI. Usa tool calls para acceder a datos reales de cartera en tiempo de ejecución.</p>
       <div class="api-pill">api.anthropic.com/v1/messages</div>
     </div>
     <div class="api rv d1">
-      <div class="api-top"><div class="api-ic">🎭</div><div><div class="api-nm">Capvital ERP</div><div class="api-src">Playwright headless · Sin API pública</div></div></div>
-      <p class="api-desc">El sync agent navega el ERP propietario sin API pública mediante automatización headless. Extrae reportes de dos subdominios Angular, los transforma y los entrega a Google Sheets, cerrando el ciclo de datos de forma autónoma.</p>
-      <div class="api-pill">logic-sync-agent v1.6</div>
+      <div class="api-top"><div class="api-ic">🎭</div><div><div class="api-nm">ERP de origen</div><div class="api-src">Playwright headless · Sin API pública</div></div></div>
+      <p class="api-desc">El sync agent navega el ERP propietario sin API pública mediante automatización headless. Extrae los reportes fuente, los transforma y los entrega a Google Sheets, cerrando el ciclo de datos de forma autónoma.</p>
+      <div class="api-pill">sync agent autónomo · cron</div>
     </div>
     <div class="api rv d2">
-      <div class="api-top"><div class="api-ic">🧠</div><div><div class="api-nm">Syntage — Datos SAT</div><div class="api-src">REST · Server-side only · Caché PostgreSQL</div></div></div>
-      <p class="api-desc">Datos fiscales y financieros del cliente (facturación CFDI, estados financieros, concentración comercial) para la ficha 360° del módulo Inteligencia. Las credenciales SAT del cliente nunca pasan por Logic.</p>
-      <div class="api-pill">api.syntage.com</div>
+      <div class="api-top"><div class="api-ic">🧠</div><div><div class="api-nm">Datos fiscales — SAT</div><div class="api-src">REST · Server-side only · Caché PostgreSQL</div></div></div>
+      <p class="api-desc">Información fiscal y financiera del cliente vía un proveedor especializado, para la ficha 360° del módulo Inteligencia. Las credenciales SAT del cliente nunca pasan por Logic.</p>
+      <div class="api-pill">API de terceros · server-side</div>
     </div>
     <div class="api rv">
       <div class="api-top"><div class="api-ic">💬</div><div><div class="api-nm">Slack API</div><div class="api-src">Events API + Web API · Firma verificada</div></div></div>
-      <p class="api-desc">LogicBot responde en threads de Slack con cola de jobs en PostgreSQL y memoria conversacional de 30 minutos. Cada evento se verifica criptográficamente y el acceso es por whitelist fail-closed. También canales de alertas y forecast de tesorería.</p>
+      <p class="api-desc">LogicBot responde en threads de Slack con procesamiento asíncrono y memoria conversacional. Cada evento se verifica criptográficamente y el acceso es por whitelist fail-closed. También canales de alertas operativas.</p>
       <div class="api-pill">slack.com/api · events + chat</div>
     </div>
     <div class="api rv d1">
       <div class="api-top"><div class="api-ic">📲</div><div><div class="api-nm">Twilio — WhatsApp</div><div class="api-src">Content API · Plantillas aprobadas por Meta</div></div></div>
-      <p class="api-desc">Recordatorios de cobranza multicanal con flujo configurable por días de impago. Opera con "Modo activo" apagado por default: registra cada envío sin disparar nada hasta activarse explícitamente.</p>
+      <p class="api-desc">Recordatorios de cobranza multicanal con plantillas aprobadas y flujo configurable. Opera con modo seguro por default: registra cada envío sin disparar nada hasta activarse explícitamente.</p>
       <div class="api-pill">api.twilio.com · Content API</div>
     </div>
     <div class="api rv d2">
@@ -715,7 +715,7 @@ footer{
     <div class="sk rv d1"><div class="sk-ic">🔄</div><div class="sk-nm">Automatización de datos</div><div class="sk-tx">Sync agent autónomo que navega un ERP sin API usando Playwright y entrega datos vía Google Sheets.</div></div>
     <div class="sk rv d2"><div class="sk-ic">🧪</div><div class="sk-nm">Testing riguroso</div><div class="sk-tx">1168 tests que cubren casos límite de fechas contractuales, umbrales de etapa y capitalización compuesta.</div></div>
     <div class="sk rv d3"><div class="sk-ic">🔐</div><div class="sk-nm">Seguridad por diseño</div><div class="sk-tx">JWT + MFA TOTP, roles granulares, audit log inmutable y guards fail-closed en cada endpoint.</div></div>
-    <div class="sk rv"><div class="sk-ic">📊</div><div class="sk-nm">Data & BI</div><div class="sk-tx">Panel BI histórico con ECharts: roll-rates, cosechas, estacionalidad y análisis de cartera generado por IA.</div></div>
+    <div class="sk rv"><div class="sk-ic">📊</div><div class="sk-nm">Data & BI</div><div class="sk-tx">Panel BI histórico con ECharts: tendencias, indicadores de riesgo y análisis de cartera generado por IA.</div></div>
     <div class="sk rv d1"><div class="sk-ic">🤖</div><div class="sk-nm">IA con datos reales</div><div class="sk-tx">LogicBot usa tool calls para acceder a proyecciones y saldos en lenguaje natural, en la app y en Slack.</div></div>
   </div>
 </div>
